@@ -43,20 +43,11 @@ h2{font-weight:500;letter-spacing:-.024em;font-size:clamp(36px,3.5vw,52px);line-
 .windowbar b{font-family:Georgia,serif;font-size:3.1cqw;gap:.7cqw;letter-spacing:-.04em}
 .windowbar svg,.orderline svg{width:3cqw;height:3cqw}
 .windowbar span{font-size:1.65cqw;margin-left:auto;margin-right:4cqw}
-.catalog{margin:2.4cqw 3cqw 1.5cqw}
-.catalog strong{font-size:2.6cqw;letter-spacing:-.04em}
-.catalog small,.products span{color:#666975}
-.products{display:grid;grid-template-columns:repeat(4,1fr);gap:1.7cqw;padding:0 3cqw}
-.plant{aspect-ratio:1;background:url('/plants.webp') 0 0 / 200% 200%;border-radius:1.4cqw}
-.p1{background-position:100% 0}.p2{background-position:0 100%}.p3{background-position:100% 100%}
-.products b{display:block;margin:.8cqw 0 .2cqw;font-weight:600}
-.orderline{margin:1.4cqw 3cqw;gap:.7cqw;font-size:1.9cqw}
-.orderline b{background:#d6f7ea;color:#14684a;padding:.3cqw 1cqw;border-radius:2cqw}
 .toast{position:absolute;right:2.8cqw;bottom:1.5cqw;display:flex;gap:1.5cqw;width:53cqw;background:white;padding:2cqw;border:1px solid #eeeefa;box-shadow:0 1.2cqw 4cqw #27244329;border-radius:2cqw;animation:arrive .52s ease-out both}
 .toast i,.task i{flex:none;display:grid;place-items:center;width:5cqw;height:5cqw;background:#655bf5;color:white;border-radius:50%;font-size:3cqw}
 .toast svg{width:3cqw;height:3cqw}
 .toast p{font-size:1.96cqw;line-height:1.35;margin-top:.4cqw}
-.green i{background:#149d62}
+
 .pointer{position:absolute;top:32cqw;left:23cqw;filter:drop-shadow(0 2px 3px #0002);animation:point 1s ease-out both}
 .pointer svg{width:5cqw;height:5cqw}
 .pos1{top:43cqw;left:31cqw}.pos2{top:35cqw;left:39cqw}.pos3{top:32cqw;left:60cqw}
@@ -94,62 +85,18 @@ dialog h2{font-size:32px;margin:20px 0}
 dialog label,dialog small{display:block;color:#555672;font-size:14px;line-height:1.5}
 dialog :is(input,select,textarea){display:block;width:100%;background:#fafaff;margin:7px 0 16px;font-size:16px;padding:12px}
 dialog .primary{margin:20px 0 10px;width:100%}
-/* Store operations walkthrough */
-#ecommerce h2{margin-bottom:14px}
-.journey,.report{display:grid;grid-template-columns:1fr 1.12fr;gap:20px;margin-top:28px}
-.sheet{padding:clamp(18px,2vw,32px);border:1px solid #e5e4f3;border-radius:22px;background:#fafaff}
-.between,.item,.controls,.track,.track span,.record,.modules{display:flex;align-items:center;gap:12px}
-.between,.track,.record{justify-content:space-between}
-#store small,.record span{color:#555575;font-size:14px}
-.item{gap:20px;padding:24px 0;border-bottom:1px solid #ddddeb;margin-bottom:22px}
-.item .plant{flex:none;width:30%;border-radius:15px}
-.item h3,.office h3{margin:0 0 6px}
-.item strong{font-size:24px;margin-left:auto}
-.item p,.notice,.report p{font-size:15px}
-.pill{padding:7px 12px;border-radius:20px;background:#d9f8eb;color:#156941;font-size:14px}
-.order{display:flex;flex-direction:column}
-.controls{margin-top:auto}
-.controls .primary{flex:1}
-.controls button:disabled{opacity:.4;cursor:default}
-.track{margin:22px 0 26px;color:#62617a;font-size:14px}
-.track span{gap:4px;border-top:3px solid #d9d8e6;flex:1;padding-top:12px}
-.track .done{border-color:#6057ef;color:#5147d1}
-.track svg{width:16px}
-.messages{background:#f4f3ff}
-.notice{margin-top:14px;background:#fff;border-radius:13px;padding:13px 17px;line-height:1.45;color:#313047}
-.notice b{display:block;color:#594fdf;margin-bottom:4px;font-size:13px}
-.notice.whatsapp{background:#dcf9ed;border-bottom-left-radius:1px}
-.whatsapp b{color:#0d6645}.chatmark{font-size:16px}
-.office{margin:42px 0 18px}
-.office h3{font-size:26px}
-.modules{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
-.modules button{padding:14px 4px;font-size:14px;gap:7px}
-.modules [aria-pressed=true]{color:#4034c7;border-color:#aaa2ff;background:#e5e3ff}
-.report{grid-template-columns:1fr 1.55fr;align-items:center;margin:14px 0 22px;min-height:250px}
-.metric strong,.metric small{display:block}
-.metric strong{font-size:clamp(26px,2.7vw,40px);letter-spacing:-.04em;margin:6px 0}
-.metric svg{width:32px;height:32px;color:#6057ef;margin-bottom:14px}
-.record{padding:15px 0;font-size:15px;border-bottom:1px solid #e8e8f3;display:grid;grid-template-columns:1fr 1fr 1fr}
-.record em{text-align:right;font-style:normal;color:#4743a3}
-.gauge{height:9px;background:#e1e1f5;border-radius:8px;overflow:hidden;margin:10px 0}
-.gauge span{display:block;height:100%}
-.bars{display:grid;grid-template-columns:90px 1fr;align-items:center;gap:10px;margin-bottom:18px;font-size:14px}
-.bars span{padding:7px 10px;color:white;background:#686694;border-radius:6px}
-.bars span:last-child{background:linear-gradient(90deg,#1761d9,#7349dd)}
-#discuss{margin:auto}
-@media(max-width:1000px){
-.journey,.report{grid-template-columns:1fr}
-.modules{grid-template-columns:repeat(3,1fr)}
-}
-@media(max-width:600px){
-.modules{grid-template-columns:1fr 1fr}
-.office small,.between .sample{display:none}
-.item{gap:12px}.item strong,.item h3{font-size:18px}
-.track,.pill,.item p,.record,.record span{font-size:13px}
-.controls button,.controls .primary{padding:14px 10px;font-size:14px}
-.track,.track span,.record{gap:4px}
-.record{grid-template-columns:1fr 1fr}.record span{grid-row:2}.record em{grid-column:2;grid-row:1/3}
-}
+#order{width:100%;height:auto;aspect-ratio:900/504;background:#eae8ff}
+#order:not([hidden]){display:block}
+.movie:has(#order:not([hidden])){background:#eae8ff}
+#gif{font-size:13px;font-weight:700;color:#4840ad;white-space:nowrap}
+#riva{background:linear-gradient(125deg,#f5f5ff,#eff9ff);border:0;border-radius:28px;padding:clamp(26px,5vw,70px);margin-bottom:68px}
+.riva-intro{max-width:850px}
+.riva-intro p{font-size:19px;max-width:740px}
+#riva .steps{margin-top:36px;padding-top:22px;border-top:1px solid #dcdcf3}
+#riva h3{font-weight:600}
+.end button{flex:none}
+@media(max-width:980px){.end{align-items:start;flex-direction:column}}
+@media(max-width:580px){#dots button{width:23px}.player small{font-size:10px}#riva .steps{gap:10px}.end button{font-size:15px}}
 @media(max-width:1040px){
 .wrap{width:92%}
 #cards button{font-size:15px;padding:12px 14px}
@@ -178,7 +125,7 @@ h1{font-size:clamp(38px,10.4vw,56px)}h1 span{display:block}.hero p{font-size:17p
 .copy h2{font-size:30px}.primary{padding:13px 21px;font-size:16px}
 .movie{border-radius:16px}.player{gap:6px;padding:3px 3cqw 9px}.player small{font-size:11px}
 #scene{height:70cqw}.toast{width:75%;font-size:3cqw;padding:2.4cqw}.toast p{font-size:2.8cqw}
-.window{height:50cqw}.products b,.products span{font-size:2.55cqw}
+.window{height:50cqw}
 dialog{padding:28px 20px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}

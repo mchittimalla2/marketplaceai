@@ -15,7 +15,7 @@
   <header>
     <div class="wrap bar">
       <a class="logo" href="#home"><img src="/branding/marketplaceai-favicon.png" alt="">Marketplace<span>AI</span></a>
-      <nav id="links" aria-label="Main"><a href="#home">Home</a><a href="#solutions">Solutions</a><a href="#operations">Store demo</a><a href="#process">Our process</a><a href="#faq">FAQ</a></nav>
+      <nav id="links" aria-label="Main"><a href="#home">Home</a><a href="#solutions">Solutions</a><a href="#riva">Meet Riva</a><a href="#faq">FAQ</a></nav>
       <button class="talk" data-contact>Let's talk <i data-icon="out"></i></button>
       <button id="menu" aria-controls="links" aria-expanded="false" aria-label="Toggle navigation"><i data-icon="menu"></i></button>
     </div>
@@ -35,22 +35,22 @@
           <button class="primary" id="start">Get started <i data-icon="arrow"></i></button>
         </div>
         <div class="movie">
-          <div id="scene"></div>
-          <div class="player"><button id="playback"></button><div id="dots"></div><small>Sample workflow</small></div>
+          <video id="order" muted playsinline loop preload="auto" src="/order.mp4" aria-label="Maya buys one Monstera. The owner gets a WhatsApp alert, stock drops from five to four, and Maya’s profile updates. Priya packs the order. Riva drafts a vendor reorder. When the plant ships, the owner gets a WhatsApp update and Maya receives tracking by email."></video>
+          <div id="scene" hidden></div>
+          <div class="player"><button id="playback"></button><div id="dots"></div><small>Sample workflow</small><a id="gif" href="/order.gif" download="Marketplace-AI-order.gif" aria-label="Download order animation as GIF">GIF ↓</a></div>
         </div>
       </div>
     </section>
-    <section id="operations" class="wrap block">
-      <div class="label">Plant shop demo</div><h2>Behind the storefront</h2>
-      <p>Follow a sample sale from payment to restocking. Select Reset to start at checkout.</p>
-      <div id="store"></div>
-    </section>
-    <section id="process" class="wrap block">
-      <div class="label">Our process</div><h2>From idea to launch</h2>
+    <section id="riva" class="wrap block">
+      <div class="riva-intro">
+        <div class="label"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 1C11 9 4 14 4 20a12 12 0 0024 0C28 14 21 9 16 1Z"/><path fill="none" stroke="white" stroke-width="2" d="M10 20q1 6 7 6"/></svg> Custom AI agents</div>
+        <h2>Meet <span>Riva.</span> Your 24/7 store assistant.</h2>
+        <p>We can build Riva into your site to monitor orders, stock, and customer requests around the clock. You decide when it acts and when it asks for approval.</p>
+      </div>
       <div class="steps">
-        <article><b>01</b><h3>Map the work</h3><p>Show us where customers get stuck or your team loses time. Together we choose one outcome to measure.</p></article>
-        <article><b>02</b><h3>Test a prototype</h3><p>Try the core experience with sample data. Your team can adjust the workflow and decide which steps need human approval.</p></article>
-        <article><b>03</b><h3>Connect and launch</h3><p>We connect your tools, test with your team, and roll out the product. We use feedback and actual usage to guide improvements.</p></article>
+        <article><h3>Can you build a site like this for us?</h3><p>Yes. We can tailor the storefront, checkout, and admin views to your products, suppliers, and fulfillment process.</p></article>
+        <article><h3>What can Riva handle?</h3><p>Riva can update customer records, assign packing tasks, send WhatsApp alerts, and share tracking details as soon as an order ships.</p></article>
+        <article><h3>What happens when stock runs low?</h3><p>Riva can compare sales with available stock, flag fast sellers, and draft a supplier order for your approval.</p></article>
       </div>
     </section>
     <section id="faq" class="wrap block">
@@ -62,7 +62,7 @@
         <details><summary>Can we start with just one workflow?</summary><p>Yes. For example, we can start by turning website inquiries into draft CRM records for your team to review, then add follow-ups later.</p></details>
       </div>
     </section>
-    <section class="wrap block end"><h2>What would you like to build?</h2><button class="primary" data-contact>Start a project <i data-icon="arrow"></i></button></section>
+    <section class="wrap block end"><h2>What would you like to build?</h2><button class="primary" data-contact>Start a project discussion <i data-icon="arrow"></i></button></section>
   </main>
   <footer class="wrap">© 2026 Marketplace AI <a href="#home">Back to top ↑</a></footer>
   <dialog aria-labelledby="title"><button id="close" aria-label="Close">×</button><div id="panel"></div></dialog>
