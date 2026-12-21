@@ -89,14 +89,14 @@ dialog .primary{margin:20px 0 10px;width:100%}
 #order:not([hidden]){display:block}
 .movie:has(#order:not([hidden])){background:#eae8ff}
 #gif{font-size:13px;font-weight:700;color:#4840ad;white-space:nowrap}
-#riva{background:linear-gradient(125deg,#f5f5ff,#eff9ff);border:0;border-radius:28px;padding:clamp(26px,5vw,70px);margin-bottom:68px}
-.riva-intro{max-width:850px}
-.riva-intro p{font-size:19px;max-width:740px}
-#riva .steps{margin-top:36px;padding-top:22px;border-top:1px solid #dcdcf3}
-#riva h3{font-weight:600}
+#tara{background:linear-gradient(125deg,#f5f5ff,#eff9ff);border:0;border-radius:28px;padding:clamp(26px,5vw,70px);margin-bottom:68px}
+.tara-intro{max-width:850px}
+.tara-intro p{font-size:19px;max-width:740px}
+#tara .steps{margin-top:36px;padding-top:22px;border-top:1px solid #dcdcf3}
+#tara h3{font-weight:600}
 .end button{flex:none}
 @media(max-width:980px){.end{align-items:start;flex-direction:column}}
-@media(max-width:580px){#dots button{width:23px}.player small{font-size:10px}#riva .steps{gap:10px}.end button{font-size:15px}}
+@media(max-width:580px){#dots button{width:23px}.player small{font-size:10px}#tara .steps{gap:10px}.end button{font-size:15px}}
 @media(max-width:1040px){
 .wrap{width:92%}
 #cards button{font-size:15px;padding:12px 14px}
@@ -133,8 +133,11 @@ dialog{padding:28px 20px}
 #order-flow{text-align:center;padding:46px 0 70px;border-top:1px solid var(--line)}
 #order-flow h2{margin-bottom:14px}
 #order-flow p{font-size:clamp(16px,1.5vw,19px);margin:0 auto 34px}
-#order-flow img{display:block;width:min(100%,1080px);height:auto;margin:auto}
-@media(max-width:760px){
+#order-flow img{display:block;width:min(100%,1200px);height:auto;margin:auto}
+@media(max-width:910px){
   #order-flow{padding:32px 0 48px}
-  #order-flow img{max-width:430px}
+  #order-flow img{max-width:470px}
 }
+.flow-zoom{display:block;cursor:zoom-in;border-radius:22px}
+.flow-zoom:focus-visible{outline:3px solid var(--purple);outline-offset:5px}
+.tara-intro .label svg{width:28px;height:28px}
