@@ -119,6 +119,7 @@ function updateControl(){
 function choose(i){
   solution=i;step=0
   film.hidden=i!==0
+  document.getElementById("order-flow").hidden=i!==0
   $('#gif').hidden=i!==0
   $('#scene').hidden=i===0
   playing=!motion.matches
