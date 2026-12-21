@@ -15,31 +15,34 @@
   <header>
     <div class="wrap bar">
       <a class="logo" href="#home"><img src="/branding/marketplaceai-favicon.png" alt="">Marketplace<span>AI</span></a>
-      <nav id="links" aria-label="Main"><a href="#home">Home</a><a href="#solutions">Solutions</a><a href="#process">Our process</a><a href="#faq">FAQ</a></nav>
+      <nav id="links" aria-label="Main"><a href="#home">Home</a><a href="#solutions">Solutions</a><a href="#operations">Store demo</a><a href="#process">Our process</a><a href="#faq">FAQ</a></nav>
       <button class="talk" data-contact>Let's talk <i data-icon="out"></i></button>
       <button id="menu" aria-controls="links" aria-expanded="false" aria-label="Toggle navigation"><i data-icon="menu"></i></button>
     </div>
   </header>
   <main>
     <section class="hero wrap">
-      <div class="art" aria-hidden="true"><img src="/flow.webp" alt=""><canvas></canvas></div>
-      <div class="copy">
-        <div class="label">AI development studio</div>
-        <h1>Build smarter.<br><span>Grow with AI.</span></h1>
-        <p>We build AI-powered websites, business apps, CRM systems, and online stores that automate everyday work.</p>
-        <div class="actions"><button class="primary" data-contact>Start a project <i data-icon="arrow"></i></button>
-        <button id="preview"><i data-icon="play"></i> View demos</button></div>
+      <h1>Build smarter. <span>Grow with AI.</span></h1>
+      <p>Custom websites, apps, and automation for the way your business works.</p>
+    </section>
+    <section id="solutions" class="wrap">
+      <div id="cards" role="group" aria-label="Choose a solution"></div>
+      <div id="ecommerce" class="showcase">
+        <div class="copy">
+          <div class="label" id="category"></div>
+          <h2 id="headline"></h2>
+          <p id="description"></p>
+          <button class="primary" id="start">Get started <i data-icon="arrow"></i></button>
+        </div>
+        <div class="movie">
+          <div id="scene"></div>
+          <div class="player"><button id="playback"></button><div id="dots"></div><small>Sample workflow</small></div>
+        </div>
       </div>
     </section>
-    <section id="solutions" class="wrap block">
-      <div class="label">What we build</div>
-      <h2>Our solutions</h2>
-      <div id="cards"></div>
-    </section>
-    <section id="ecommerce" class="wrap block" aria-labelledby="commerce-title">
-      <div class="label">E-commerce • Interactive example</div>
-      <h2 id="commerce-title">From checkout to restock</h2>
-      <p>Follow a sample order through shipping and restocking, or reset to start at checkout.</p>
+    <section id="operations" class="wrap block">
+      <div class="label">Plant shop demo</div><h2>Behind the storefront</h2>
+      <p>Follow a sample sale from payment to restocking. Select Reset to start at checkout.</p>
       <div id="store"></div>
     </section>
     <section id="process" class="wrap block">
