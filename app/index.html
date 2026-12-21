@@ -29,7 +29,7 @@
     <section id="solutions" class="wrap">
       <div id="crm"></div>
       <div id="cards" role="group" aria-label="Choose a solution"></div>
-      <div id="ecommerce" class="showcase">
+      <div id="showcase" class="showcase">
         <div class="copy">
           <div class="label" id="category"></div>
           <h2 id="headline"></h2>
@@ -37,19 +37,19 @@
           <button class="primary" id="start">Get started <i data-icon="arrow"></i></button>
         </div>
         <div class="movie">
-          <video id="order" muted playsinline loop preload="auto" src="/order.mp4?v=tara" aria-label="Maya buys one Monstera. The owner gets a WhatsApp alert, stock drops from five to four, and Maya’s profile updates. Priya packs the order. Tara drafts a vendor reorder. When the plant ships, the owner gets a WhatsApp update and Maya receives tracking by email."></video>
+          <video id="order" muted playsinline loop preload="auto" src="/order.mp4?v=ecom" aria-label="Maya buys one Monstera. The owner gets a WhatsApp alert, stock drops from five to four, and Maya’s profile updates. Priya packs the order. Tara ECOM drafts a vendor reorder. When the plant ships, the owner gets a WhatsApp update and Maya receives tracking by email."></video>
           <video id="crmfilm" hidden muted playsinline loop preload="metadata" src="/crm.mp4" aria-label="Tara CRM assigns fundraiser tasks, drafts meeting actions, hands work from Maya to Priya, tracks hours, and updates the project lead."></video>
           <div id="scene" hidden></div>
-          <div class="player"><button id="playback"></button><div id="dots"></div><small>Sample workflow</small><a id="gif" href="/order.gif?v=tara" download="Marketplace-AI-order.gif" aria-label="Download order animation as GIF">GIF ↓</a></div>
+          <div class="player"><button id="playback"></button><div id="dots"></div><small>Sample workflow</small><a id="gif" href="/order.gif?v=ecom" download="Tara-ECOM.gif" aria-label="Download Tara ECOM animation as GIF">GIF ↓</a></div>
         </div>
       </div>
     </section>
     <section id="order-flow" class="wrap" aria-labelledby="flow-title">
       <h2 id="flow-title">What happens after <span>checkout?</span></h2>
-      <p>See how Tara coordinates Maya’s order from checkout to delivery.</p>
-      <a class="flow-zoom" href="/order-flow.svg?v=tara" target="_blank" rel="noopener" aria-label="Open the full-size order workflow in a new tab"><picture>
-        <source media="(max-width: 910px)" srcset="/order-flow-mobile.svg?v=tara">
-        <img src="/order-flow.svg?v=tara" alt="Maya orders one Monstera for $69. The owner gets a WhatsApp alert. Stock drops from five to four and the store verifies payment. The courier receives pickup details while Priya gets a packing task in the CRM. At handoff the courier scans order #1048. The owner and Maya receive tracking updates through delivery. The store records the $69 sale, confirms four plants remain and closes the order.">
+      <p>See how Tara ECOM coordinates Maya’s order from checkout to delivery.</p>
+      <a class="flow-zoom" href="/order-flow.svg?v=ecom" target="_blank" rel="noopener" aria-label="Open the full-size order workflow in a new tab"><picture>
+        <source media="(max-width: 910px)" srcset="/order-flow-mobile.svg?v=ecom">
+        <img src="/order-flow.svg?v=ecom" alt="Maya orders one Monstera for $69. The owner gets a WhatsApp alert. Stock drops from five to four and the store verifies payment. The courier receives pickup details while Priya gets a packing task in the CRM. At handoff the courier scans order #1048. The owner and Maya receive tracking updates through delivery. The store records the $69 sale, confirms four plants remain and closes the order.">
       </picture></a>
     </section>
     <section class="wrap" id="workspace" hidden aria-labelledby="work-title">
@@ -69,34 +69,36 @@
         <div id="feedback" role="status"></div>
         <p class="demo-info">Sample workspace · Changes last until you reload. Alerts are previews. No messages are sent.</p>
       </div>
-      <div class="work-cta"><h3>Want to see Tara with your own workflow?</h3><button class="primary" id="crm-demo">Request a demo <i data-icon="arrow"></i></button></div>
-    </section>
-    <template id="crmcopy">      <div class="tara-intro">
+      <div class="work-cta"><h3>Want to see Tara CRM with your own workflow?</h3><button class="primary" id="crm-demo">Request a demo <i data-icon="arrow"></i></button></div>
+      <div class="audience"><div class="tara-intro">
         <div class="label">✦ Tara CRM</div>
         <h2>Built for <span>growing teams.</span></h2>
-        <p>Keep customer conversations, meeting decisions, and delivery dates together. We can tailor Tara to how your organization works.</p>
+        <p>Keep customer conversations, meeting decisions, and delivery dates together. We can tailor Tara CRM to how your organization works.</p>
       </div>
       <div class="steps">
         <article><h3>Startups</h3><p>Turn a sales call into an onboarding plan. Assign an owner to each promise and track it through launch.</p></article>
         <article><h3>Nonprofits</h3><p>Coordinate donors, volunteers, and events. Hand over a campaign with the contact history and next steps intact.</p></article>
         <article><h3>Service teams</h3><p>Compare hours across clients, spot overdue work, and move a task to someone with time to take it on.</p></article>
-      </div>
-</template>
-    <section id="tara" class="wrap block">
+      </div></div>
+    </section>
+    <section id="tara" class="wrap block" aria-labelledby="tara-title">
       <div class="tara-intro">
-        <div class="label"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="currentColor"/><path fill="white" d="M17 5Q18 17 30 18Q18 19 17 31Q16 19 4 18Q16 17 17 5M27 2Q27 8 33 8Q27 8 27 14Q27 8 21 8Q27 8 27 2"/></svg> Custom AI agents</div>
-        <h2>Meet <span>Tara.</span> Your 24/7 store assistant.</h2>
-        <p>We can build Tara into your site to monitor orders, stock, and customer requests around the clock. You decide when it acts and when it asks for approval.</p>
+        <div class="label"><span class="spark" aria-hidden="true">✦</span> Meet Tara</div>
+        <h2 id="tara-title">One AI assistant. <span>Five specialties.</span></h2>
+        <p>Tara brings together dedicated AI agents that can keep your business running 24/7. As orders and inquiries grow, Tara can handle routine follow-ups so your team has more time for customers. Choose what needs your approval and when you want an update by email, Slack, or WhatsApp.</p>
       </div>
-      <div class="steps">
-        <article><h3>Can you build a site like this for us?</h3><p>Yes. We can tailor the storefront, checkout, and admin views to your products, suppliers, and fulfillment process.</p></article>
-        <article><h3>What can Tara handle?</h3><p>Tara can update customer records, assign packing tasks, send WhatsApp alerts, and share tracking details as soon as an order ships.</p></article>
-        <article><h3>What happens when stock runs low?</h3><p>Tara can compare sales with available stock, flag fast sellers, and draft a supplier order for your approval.</p></article>
+      <div class="agents" id="agents"></div>
+      <div class="personal">
+        <h3>What would you like Tara to take off your plate?</h3>
+        <p>With your permission, Tara can prioritize urgent emails, summarize long threads, and draft replies. For a social campaign, Tara can plan posts, prepare copy in your voice, and flag the content that brings in the most inquiries.</p>
+        <button class="primary" id="customize">Customize Tara <i data-icon="arrow"></i></button>
       </div>
     </section>
     <section id="faq" class="wrap block">
       <div><div class="label">FAQ</div><h2>Common questions</h2></div>
       <div>
+        <details class="store-answer"><summary>Can you customize a store like this for us?</summary><p>Yes. We can tailor the storefront, checkout, and admin views to your products, suppliers, and fulfillment process.</p></details>
+        <details class="store-answer"><summary>What happens when stock runs low?</summary><p>Tara ECOM can compare sales with available stock, flag fast sellers, and draft a supplier order for your approval.</p></details>
         <details><summary>Can you work with our existing tools?</summary><p>Yes. We start by reviewing your website, CRM, and available integrations. If a system has limited access, we’ll identify alternatives before development.</p></details>
         <details><summary>Where does AI fit into my business?</summary><p>Start with a repeated task like sorting inquiries, summarizing sales calls, or helping customers find products. We compare AI suggestions with a simpler rule-based workflow and test the results with your team.</p></details>
         <details><summary>How much will my project cost?</summary><p>Pricing depends on the features, integrations, and data involved. Send us your goal and current tools so we can scope a first release and estimate the cost and timeline.</p></details>

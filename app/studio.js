@@ -18,9 +18,17 @@ const services = [
   ['E-commerce','shop','Your online store,','on autopilot.','Sell plants online, send order updates, and get WhatsApp alerts before your bestsellers run out.'],
   ['AI websites','web','Turn questions','into leads.','Help visitors find the right service, answer their questions, and collect project details around the clock.'],
   ['Business apps','apps','Approvals without','the back and forth.','Give your team a shared workspace for requests, spending limits, and approvals.'],
-  ['Tara CRM','crm','Every task has','an owner.','Track projects, deadlines, and team hours. Tara keeps meeting notes and next steps with the work, even when it changes hands.'],
+  ['CRM','crm','Every task has','an owner.','Track projects, deadlines, and team hours. Tara CRM keeps meeting notes and next steps with the work, even when it changes hands.'],
   ['Automation','auto','Less sorting.','Faster replies.','Automatically route messages to the right team and prepare a response for review.']
 ]
+const agents = [
+  ['Tara ECOM','Track orders and stock, alert suppliers when you approve a reorder, and keep customers updated through delivery.'],
+  ['Tara AI','Answer website questions around the clock and turn visitor interest into qualified leads for your team.'],
+  ['Tara Apps','Route requests for approval, check spending limits, and keep your business records up to date.'],
+  ['Tara CRM','Turn meeting notes into assigned tasks, track deadlines, and keep customer follow-ups moving.'],
+  ['Tara Aut','Connect your tools, route incoming messages, and alert you when a request needs a human decision.']
+]
+const routes=['ecommerce','websites','business-apps','crm','automation']
 const options = items => items.map(name=>'<option>'+name+'</option>').join('')
 const dialog=$('dialog'), panel=$('#panel')
 function openPanel(html){
@@ -31,7 +39,7 @@ function openPanel(html){
 $('#close').onclick=()=>dialog.close()
 dialog.onclick=e=>{if(e.target===dialog && !dialog.matches(':hover'))dialog.close()}
 function contact(index){
-  openPanel('<div class="label">Let’s talk</div><h2 id="title">Start a project</h2><form><label>What do you need?<select name="service">'+options([...services.map(s=>s[0]),'Custom AI agent','Help choosing a solution'])+'</select></label><label>Your name<input name="person" autocomplete="name" required maxlength="80"></label><label>Email<input name="email" type="email" autocomplete="email" required maxlength="150"></label><label>Project goals<textarea name="goals" rows="3" required maxlength="800" placeholder="What would you like to improve?"></textarea></label><button class="primary">Open email draft '+icon('out')+'</button><small>Review and send in your email app to hello@marketplaceai.io.</small></form>')
+  openPanel('<div class="label">Let’s talk</div><h2 id="title">Start a project</h2><form><label>What do you need?<select name="service">'+options([...services.map(([name],i)=>name+' · '+agents[i][0]),'Custom Tara agent','Help choosing a solution'])+'</select></label><label>Your name<input name="person" autocomplete="name" required maxlength="80"></label><label>Email<input name="email" type="email" autocomplete="email" required maxlength="150"></label><label>Project goals<textarea name="goals" rows="3" required maxlength="800" placeholder="What would you like to improve?"></textarea></label><button class="primary">Open email draft '+icon('out')+'</button><small>Review and send in your email app to hello@marketplaceai.io.</small></form>')
   $('#panel form select').selectedIndex=index
   $('#panel form').onsubmit=e=>{
     e.preventDefault()
@@ -78,7 +86,7 @@ const motion=matchMedia('(prefers-reduced-motion: reduce)')
 let solution=0, step=0, playing=!motion.matches, visible=true, timer
 function board(){
   const [title,names,states]=boards[solution]
-  return `<div class="window board"><div class="windowbar"><b>${icon(services[solution][1])}${title}</b><span>Workspace</span></div>
+  return `<div class="window board"><div class="windowbar"><b>${icon(services[solution][1])}${title}</b><span>${agents[solution][0]}</span></div>
   ${names.map((name,i)=>`<div class="task"><i>${name[0]}</i>${name}<b>${i?['','In review','Complete'][i]:states[step]}</b></div>`).join('')}</div>`
 }
 function indicators(){
@@ -118,7 +126,6 @@ function updateControl(){
   $('#playback').innerHTML=playing?'<svg viewBox="0 0 20 20"><path d="M7 4v12m6-12v12" stroke="currentColor" stroke-width="3"/></svg>':icon('play')
   $('#playback').setAttribute('aria-label',playing?'Pause animation':'Play animation')
 }
-const shopCopy=$('#tara').innerHTML
 const originalFAQ=$('#faq').innerHTML
 const baseStart=$('#start').innerHTML
 const baseContact=$('.end button').innerHTML
@@ -139,18 +146,18 @@ function choose(i){
   crmFilm.hidden=!crm
   $('#order-flow').hidden=i!==0
   $('#workspace').hidden=!crm
-  $('#tara').innerHTML=crm?$('#crmcopy').innerHTML:shopCopy
   $('#faq').innerHTML=crm?crmFAQ:originalFAQ
+  document.querySelectorAll('.store-answer').forEach(el=>el.hidden=i!==0)
   $('#start').innerHTML=crm?'Try the demo '+icon('arrow'):baseStart
   $('.end button').innerHTML=crm?'Request a demo '+icon('arrow'):baseContact
   $('#gif').hidden=!film
-  $('#gif').href=crm?'/crm.gif':'/order.gif?v=tara'
-  $('#gif').download=crm?'Tara-CRM.gif':'Marketplace-AI-order.gif'
-  $('#gif').setAttribute('aria-label',crm?'Download Tara CRM animation as GIF':'Download order animation as GIF')
+  $('#gif').href=crm?'/crm.gif':'/order.gif?v=ecom'
+  $('#gif').download=crm?'Tara-CRM.gif':'Tara-ECOM.gif'
+  $('#gif').setAttribute('aria-label',crm?'Download Tara CRM animation as GIF':'Download Tara ECOM animation as GIF')
   $('#scene').hidden=!!film
   playing=!motion.matches
-  const [name,key,title,accent,desc]=services[i]
-  $('#category').innerHTML=icon(key)+name
+  const [,key,title,accent,desc]=services[i]
+  $('#category').innerHTML=icon(key)+agents[i][0]
   $('#headline').innerHTML=title+' <span>'+accent+'</span>'
   $('#description').textContent=desc
   document.querySelectorAll('#cards button').forEach((el,k)=>el.setAttribute('aria-pressed',String(k===i)))
@@ -168,9 +175,21 @@ services.forEach(([name,key],i)=>{
   b.innerHTML=icon(key)+name
   b.onclick=()=>{
     choose(i)
-    history.replaceState(null,'',i===3?'#crm':'#solutions')
+    history.replaceState(null,'','#'+routes[i])
   }
   $('#cards').append(b)
+  const link=document.createElement('a')
+  link.href='#'+routes[i]
+  link.innerHTML='<div><i>'+icon(key)+'</i><span>'+name+'</span>'+icon('out')+'</div><h3>'+agents[i][0]+'</h3><p>'+agents[i][1]+'</p>'
+  link.onclick=e=>{
+    if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
+    e.preventDefault()
+    history.pushState(null,'',link.href)
+    choose(i)
+    $('#solutions').scrollIntoView()
+    b.focus({preventScroll:true})
+  }
+  $('#agents').append(link)
 })
 $('#playback').onclick=()=>{playing=!playing;updateControl();schedule()}
 $('#start').onclick=()=>solution===3?$('#workspace').scrollIntoView():contact(solution)
@@ -184,11 +203,22 @@ document.querySelectorAll('[data-contact]').forEach(el=>el.onclick=()=>solution=
 motion.onchange=()=>{playing=!motion.matches;updateControl();schedule()}
 document.addEventListener('visibilitychange',schedule)
 new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;schedule()}).observe($('.movie'))
-function routeCRM(){
-  if(['#crm','#workspace'].includes(location.hash)){
-    choose(3)
-    if(location.hash==='#workspace')$('#workspace').scrollIntoView()
-  }else if(location.hash==='#order-flow'||location.hash==='#ecommerce')choose(0)
+$('#customize').onclick=()=>{
+  contact(services.length)
+  $('#title').textContent='Customize Tara'
+  $('#panel textarea').placeholder='Which tasks should Tara handle, and when should we notify you?'
 }
-addEventListener('hashchange',routeCRM)
-choose(['#crm','#workspace'].includes(location.hash)?3:0)
+function routeSolution(){
+  const hash=location.hash.slice(1)
+  const index=routes.indexOf(hash)
+  if(index>=0){
+    choose(index)
+    $('#solutions').scrollIntoView({behavior:'instant'})
+  }else if(hash==='workspace'||hash==='order-flow'){
+    choose(hash==='workspace'?3:0)
+    document.getElementById(hash).scrollIntoView({behavior:'instant'})
+  }
+}
+addEventListener('hashchange',routeSolution)
+choose(0)
+routeSolution()
