@@ -9,6 +9,7 @@
       content="Marketplace AI builds AI-powered websites, business applications, CRM platforms, e-commerce solutions and intelligent automation for modern businesses."
     />
     <link rel="stylesheet" href="/studio.css">
+    <link rel="stylesheet" href="/crm.css">
     <title>Marketplace AI | AI Websites, Automation &amp; Business Applications</title>
   </head>
   <body id="home">
@@ -26,6 +27,7 @@
       <p>Custom websites, apps, and automation for the way your business works.</p>
     </section>
     <section id="solutions" class="wrap">
+      <div id="crm"></div>
       <div id="cards" role="group" aria-label="Choose a solution"></div>
       <div id="ecommerce" class="showcase">
         <div class="copy">
@@ -36,6 +38,7 @@
         </div>
         <div class="movie">
           <video id="order" muted playsinline loop preload="auto" src="/order.mp4?v=tara" aria-label="Maya buys one Monstera. The owner gets a WhatsApp alert, stock drops from five to four, and Maya’s profile updates. Priya packs the order. Tara drafts a vendor reorder. When the plant ships, the owner gets a WhatsApp update and Maya receives tracking by email."></video>
+          <video id="crmfilm" hidden muted playsinline loop preload="metadata" src="/crm.mp4" aria-label="Tara CRM assigns fundraiser tasks, drafts meeting actions, hands work from Maya to Priya, tracks hours, and updates the project lead."></video>
           <div id="scene" hidden></div>
           <div class="player"><button id="playback"></button><div id="dots"></div><small>Sample workflow</small><a id="gif" href="/order.gif?v=tara" download="Marketplace-AI-order.gif" aria-label="Download order animation as GIF">GIF ↓</a></div>
         </div>
@@ -49,6 +52,36 @@
         <img src="/order-flow.svg?v=tara" alt="Maya orders one Monstera for $69. The owner gets a WhatsApp alert. Stock drops from five to four and the store verifies payment. The courier receives pickup details while Priya gets a packing task in the CRM. At handoff the courier scans order #1048. The owner and Maya receive tracking updates through delivery. The store records the $69 sale, confirms four plants remain and closes the order.">
       </picture></a>
     </section>
+    <section class="wrap" id="workspace" hidden aria-labelledby="work-title">
+      <div class="work-intro">
+        <div class="label">Interactive demo</div>
+        <h2 id="work-title">Take the lead on <span>your team’s work.</span></h2>
+        <p>Open a task to change its owner, log time, or add a handoff note. Try a fundraiser, a client onboarding project, or a product launch.</p>
+      </div>
+      <div class="desk">
+        <div class="desk-top">
+          <strong><span class="spark">✦</span> Tara CRM</strong>
+          <select id="project" aria-label="Filter by project"></select>
+          <button id="resetDemo">Reset demo</button>
+        </div>
+        <div class="desk-tabs" role="group" aria-label="Workspace views"></div>
+        <div id="workbody"></div>
+        <div id="feedback" role="status"></div>
+        <p class="demo-info">Sample workspace · Changes last until you reload. Alerts are previews. No messages are sent.</p>
+      </div>
+      <div class="work-cta"><h3>Want to see Tara with your own workflow?</h3><button class="primary" id="crm-demo">Request a demo <i data-icon="arrow"></i></button></div>
+    </section>
+    <template id="crmcopy">      <div class="tara-intro">
+        <div class="label">✦ Tara CRM</div>
+        <h2>Built for <span>growing teams.</span></h2>
+        <p>Keep customer conversations, meeting decisions, and delivery dates together. We can tailor Tara to how your organization works.</p>
+      </div>
+      <div class="steps">
+        <article><h3>Startups</h3><p>Turn a sales call into an onboarding plan. Assign an owner to each promise and track it through launch.</p></article>
+        <article><h3>Nonprofits</h3><p>Coordinate donors, volunteers, and events. Hand over a campaign with the contact history and next steps intact.</p></article>
+        <article><h3>Service teams</h3><p>Compare hours across clients, spot overdue work, and move a task to someone with time to take it on.</p></article>
+      </div>
+</template>
     <section id="tara" class="wrap block">
       <div class="tara-intro">
         <div class="label"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="currentColor"/><path fill="white" d="M17 5Q18 17 30 18Q18 19 17 31Q16 19 4 18Q16 17 17 5M27 2Q27 8 33 8Q27 8 27 14Q27 8 21 8Q27 8 27 2"/></svg> Custom AI agents</div>
@@ -75,5 +108,6 @@
   <footer class="wrap">© 2026 Marketplace AI <a href="#home">Back to top ↑</a></footer>
   <dialog aria-labelledby="title"><button id="close" aria-label="Close">×</button><div id="panel"></div></dialog>
   <script type="module" src="/studio.js"></script>
+  <script type="module" src="/crm.js"></script>
 </body>
 </html>

@@ -18,7 +18,7 @@ const services = [
   ['E-commerce','shop','Your online store,','on autopilot.','Sell plants online, send order updates, and get WhatsApp alerts before your bestsellers run out.'],
   ['AI websites','web','Turn questions','into leads.','Help visitors find the right service, answer their questions, and collect project details around the clock.'],
   ['Business apps','apps','Approvals without','the back and forth.','Give your team a shared workspace for requests, spending limits, and approvals.'],
-  ['CRM systems','crm','Every lead gets','a next step.','Organize customer conversations, assign owners, and keep every deal moving.'],
+  ['Tara CRM','crm','Every task has','an owner.','Track projects, deadlines, and team hours. Tara keeps meeting notes and next steps with the work, even when it changes hands.'],
   ['Automation','auto','Less sorting.','Faster replies.','Automatically route messages to the right team and prepare a response for review.']
 ]
 const options = items => items.map(name=>'<option>'+name+'</option>').join('')
@@ -32,14 +32,14 @@ $('#close').onclick=()=>dialog.close()
 dialog.onclick=e=>{if(e.target===dialog && !dialog.matches(':hover'))dialog.close()}
 function contact(index){
   openPanel('<div class="label">Let’s talk</div><h2 id="title">Start a project</h2><form><label>What do you need?<select name="service">'+options([...services.map(s=>s[0]),'Custom AI agent','Help choosing a solution'])+'</select></label><label>Your name<input name="person" autocomplete="name" required maxlength="80"></label><label>Email<input name="email" type="email" autocomplete="email" required maxlength="150"></label><label>Project goals<textarea name="goals" rows="3" required maxlength="800" placeholder="What would you like to improve?"></textarea></label><button class="primary">Open email draft '+icon('out')+'</button><small>Review and send in your email app to hello@marketplaceai.io.</small></form>')
-  $('select').selectedIndex=index
-  $('form').onsubmit=e=>{
+  $('#panel form select').selectedIndex=index
+  $('#panel form').onsubmit=e=>{
     e.preventDefault()
     const {person,email,service,goals}=Object.fromEntries(new FormData(e.target))
     location.href='mailto:hello@marketplaceai.io?subject='+encodeURIComponent('Project inquiry — '+service)+'&body='+encodeURIComponent(goals+'\n\n'+person+'\n'+email)
   }
 }
-document.querySelectorAll('[data-contact]').forEach(el=>el.onclick=()=>contact(services.length+1))
+
 const menu=$('#menu'), nav=$('nav')
 function toggle(open){
   nav.classList.toggle('open',open)
@@ -57,13 +57,15 @@ addEventListener('scroll',updateNav,{passive:true})
 updateNav()
 
 // Chapter start times match the 10.5-second order film.
-const film=$('#order')
-const chapters=[0,1.6,3.6,5.45,7.65]
+const orderFilm=$('#order'), crmFilm=$('#crmfilm')
+let film=orderFilm
+const orderTimes=[0,1.6,3.6,5.45,7.65], crmTimes=[0,3,6,9,12]
+let chapters=orderTimes
 const stories=[
   [['Checkout'],['Owner alert and stock update'],['Customer and packing team'],['AI and vendor reorder'],['Shipping notifications']],
   [['Visitor question','Which plant can handle low light?'],['AI assistant','Try a snake plant. It tolerates low light and needs little water.'],['New inquiry','Maya requested a quote for 12 office plants.']],
   [['New request','Priya submitted a $360 travel expense.'],['Policy check','Travel is within the $500 approval limit.'],['Request approved','The travel ledger is updated and Priya has been notified.']],
-  [['New lead','North Studio requested a product tour.'],['Discovery call','Mina recorded the requirements and prepared a quote.'],['Proposal accepted','The delivery team can now schedule a kickoff.']],
+  [['Assignment'],['Meeting action'],['Handoff'],['Workload'],['Completion']],
   [['New message','I need help with a refund for my order.'],['Intent detected','Refund request assigned to the billing team.'],['Draft ready','Please share your order number so we can check your refund.']]
 ]
 const boards=[null,
@@ -82,26 +84,26 @@ function board(){
 function indicators(){
   document.querySelectorAll('#dots button').forEach((el,i)=>el.setAttribute('aria-pressed',String(step===i)))
 }
-film.ontimeupdate=()=>{
-  if(solution!==0)return
+orderFilm.ontimeupdate=crmFilm.ontimeupdate=()=>{
+  if(!film)return
   const chapter=chapters.filter(start=>start<=film.currentTime).length-1
   if(step!==chapter){step=chapter;indicators()}
 }
 function schedule(){
   clearTimeout(timer)
   const active=playing && visible && !document.hidden
-  if(solution===0 && active){
+  if(film && active){
     film.play().catch(error=>{
-      if(!solution && error.name!=='AbortError'){playing=false;updateControl()}
+      if(film && error.name!=='AbortError'){playing=false;updateControl()}
     })
   }else{
-    film.pause()
-    if(active) timer=setTimeout(()=>{step=(step+1)%stories[solution].length;renderFrame()},4200)
+    film?.pause()
+    if(active && !film) timer=setTimeout(()=>{step=(step+1)%stories[solution].length;renderFrame()},4200)
   }
 }
 function renderFrame(){
-  if(solution===0){
-    film.currentTime=chapters[step]+(playing?0:[.85,1,1,1,1.6][step])
+  if(film){
+    film.currentTime=chapters[step]+(playing?0:solution===3?2:[.85,1,1,1,1.6][step])
   }else{
     const [title,body]=stories[solution][step]
     $('#scene').innerHTML=board()+
@@ -116,12 +118,36 @@ function updateControl(){
   $('#playback').innerHTML=playing?'<svg viewBox="0 0 20 20"><path d="M7 4v12m6-12v12" stroke="currentColor" stroke-width="3"/></svg>':icon('play')
   $('#playback').setAttribute('aria-label',playing?'Pause animation':'Play animation')
 }
+const shopCopy=$('#tara').innerHTML
+const originalFAQ=$('#faq').innerHTML
+const baseStart=$('#start').innerHTML
+const baseContact=$('.end button').innerHTML
+const crmFAQ=`<div><div class="label">Tara CRM</div><h2>Common questions</h2></div>
+  <div>
+    <details><summary>Can we start with one team?</summary><p>Yes. A first rollout can focus on one project, its existing task list, and a small group of users before expanding.</p></details>
+    <details><summary>How would Tara handle meeting notes?</summary><p>With an approved meeting source, Tara can draft a recap and suggest owners and deadlines. A teammate reviews the actions before publishing them. The demo lets you try that review with sample notes.</p></details>
+    <details><summary>Who receives reminders?</summary><p>Task owners can receive email and Slack reminders. WhatsApp is optional for each person and can be turned off at any time. This demo previews messages locally.</p></details>
+    <details><summary>Can we use this for live projects?</summary><p>This is a sample workspace. Request a demo to discuss team access, data migration, integrations, and pricing for a hosted workspace.</p></details>
+  </div>`
 function choose(i){
+  film?.pause()
   solution=i;step=0
-  film.hidden=i!==0
-  document.getElementById("order-flow").hidden=i!==0
-  $('#gif').hidden=i!==0
-  $('#scene').hidden=i===0
+  const crm=i===3
+  film=crm?crmFilm:i===0?orderFilm:null
+  chapters=crm?crmTimes:orderTimes
+  orderFilm.hidden=i!==0
+  crmFilm.hidden=!crm
+  $('#order-flow').hidden=i!==0
+  $('#workspace').hidden=!crm
+  $('#tara').innerHTML=crm?$('#crmcopy').innerHTML:shopCopy
+  $('#faq').innerHTML=crm?crmFAQ:originalFAQ
+  $('#start').innerHTML=crm?'Try the demo '+icon('arrow'):baseStart
+  $('.end button').innerHTML=crm?'Request a demo '+icon('arrow'):baseContact
+  $('#gif').hidden=!film
+  $('#gif').href=crm?'/crm.gif':'/order.gif?v=tara'
+  $('#gif').download=crm?'Tara-CRM.gif':'Marketplace-AI-order.gif'
+  $('#gif').setAttribute('aria-label',crm?'Download Tara CRM animation as GIF':'Download order animation as GIF')
+  $('#scene').hidden=!!film
   playing=!motion.matches
   const [name,key,title,accent,desc]=services[i]
   $('#category').innerHTML=icon(key)+name
@@ -140,12 +166,29 @@ function choose(i){
 services.forEach(([name,key],i)=>{
   const b=document.createElement('button')
   b.innerHTML=icon(key)+name
-  b.onclick=()=>choose(i)
+  b.onclick=()=>{
+    choose(i)
+    history.replaceState(null,'',i===3?'#crm':'#solutions')
+  }
   $('#cards').append(b)
 })
 $('#playback').onclick=()=>{playing=!playing;updateControl();schedule()}
-$('#start').onclick=()=>contact(solution)
+$('#start').onclick=()=>solution===3?$('#workspace').scrollIntoView():contact(solution)
+function requestDemo(){
+  contact(3)
+  $('#title').textContent='Request a Tara CRM demo'
+  $('#panel form textarea').value='Please show me Tara CRM for our team. '
+}
+$('#crm-demo').onclick=requestDemo
+document.querySelectorAll('[data-contact]').forEach(el=>el.onclick=()=>solution===3?requestDemo():contact(services.length+1))
 motion.onchange=()=>{playing=!motion.matches;updateControl();schedule()}
 document.addEventListener('visibilitychange',schedule)
 new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;schedule()}).observe($('.movie'))
-choose(0)
+function routeCRM(){
+  if(['#crm','#workspace'].includes(location.hash)){
+    choose(3)
+    if(location.hash==='#workspace')$('#workspace').scrollIntoView()
+  }else if(location.hash==='#order-flow'||location.hash==='#ecommerce')choose(0)
+}
+addEventListener('hashchange',routeCRM)
+choose(['#crm','#workspace'].includes(location.hash)?3:0)
